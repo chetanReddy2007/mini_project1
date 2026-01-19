@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Attendance</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+    body {
+      background-image: url("https://res.cloudinary.com/dxbwhjbe5/image/upload/v1759309331/80126_awzqvf.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    header {
+                  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);             
+    }
+    header:hover{
+      box-shadow: 0 0 30px rgba(0, 111, 215, 0.907);
+    }
+    .table-responsive {
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); 
+      display:block;     
+    }
+    .table-responsive:hover{
+      box-shadow: 0 0 30px rgba(0, 111, 215, 0.907);
+    }
+    
+    
+    .navbar {
+      border-radius: 10px;
+    }
+    .head1 {
+      color: cornflowerblue;
+      font-size: 40px;
+      margin-right:auto;
+      margin-left:auto;
+      display: block;
+      font-family:fantasy;
+      text-shadow: 2px 2px 4px #000000;
+      display: flex;
+      letter-spacing: 2px;
+      
+    }
+    footer{
+      color: rgb(0, 0, 0);
+      font-size: 18px;
+      font-family:fantasy;
+       text-shadow: 2px 2px 4px #000000;
+
+    }
+    .brand-logo {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+    }
+    table {
+      
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);     
+    }
+    table:hover{
+      box-shadow: 0 0 30px rgba(0, 111, 215, 0.907);
+    }
+    
+    .table-wrap {
+      padding: 25px;
+    }
+    table.table {
+    
+      width: 100%;
+      border: 1px solid black;
+      border-collapse: collapse;
+    }
+    .table th {
+
+      border: 2px solid ;
+      background-color: transparent !important; 
+      text-align: center;
+      color: silver;
+      border-color: black;
+      vertical-align: middle;
+      border-radius: 10px;
+      
+    }
+    .table td {
+      border: 2px solid black;
+      background-color: transparent !important; 
+      text-align: center;
+      vertical-align: middle;
+      color: silver;
+
+    }
+   
+    #rollNumberLists {
+      display: flex; 
+      justify-content: center; 
+      gap: 30px;
+      padding: 30px;
+      backdrop-filter: blur(10px); 
+      margin-bottom: 20px;
+    }
+
+    .roll-list-box {
+      border: 1px solid black;
+      padding: 15px;
+      
+      font-weight: bold;
+      border-radius: 10px;
+      color: white; 
+      flex-basis: 45%; 
+      backdrop-filter: blur(20px);
+      box-shadow: 0 0 30px rgba(0, 111, 215, 0.907);
+
+    
+    }
+    .roll-list-box:hover{
+      box-shadow: 0 0 50px rgba(0, 111, 215, 0.907);
+    }
+    #attendanceReport {
+      flex-wrap: wrap; 
+      gap: 50px; 
+      padding: 50px 50px !important; 
+     
+    }
+    
+    .chart-container {
+        max-width: 45%; 
+        min-width: 300px;
+        margin-bottom: 30px;
+         box-shadow: 0 0 30px rgba(0, 111, 215, 0.907);
+    }
+    .chart-container:hover{
+      box-shadow: 0 0 100px rgba(0, 111, 215, 0.907);
+    }
+    
+    section {
+        padding: 30px 30px 50px 30px; 
+        backdrop-filter: blur(10px);
+    }
+
+
+    
+    #absent2 {
+      border: 1px solid black;
+      margin-left: 13px;
+      margin-right: 10px;
+      padding: 8px;
+      background-color: rgba(255,255,255,0.3);
+      font-weight: bold;
+    }
+    label:hover{
+      background-color: rgba(0, 111, 215, 0.907) !important;
+      color: white !important;
+      box-shadow: 0 0 10px rgba(0, 111, 215, 0.907);
+    }
+    button:hover{
+      background-color: rgba(0, 111, 215, 0.907) !important;
+      box-shadow: 0 0 10px rgba(0, 111, 215, 0.907);
+    }
+    canvas:hover{
+      box-shadow: 0 0 30px rgba(0, 111, 215, 0.907);
+    }
+  </style>
+</head>
+<body>
+  <header >
+    <nav class="navbar ">
+      <div class="container-fluid">
+      <img src="https://universitykart.b-cdn.net/Content/upload/admin/kb4boiol.p21.png" alt="Logo" class="brand-logo d-inline-block align-text-top" style="border-radius: 20px;filter: sepia(100%) saturate(300%) hue-rotate(180deg) brightness(80%) contrast(120%);">
+      <h3 class="head1">Student Attendance</h3>
+      </div>
+    </nav>
+  </header>
+
+  <section>
+    
+      <div class="table-responsive" style="padding: 50px;">
+        <table class="table table-striped">
+          <tr>
+            <th>S.NO</th>
+            <th>NAME</th>
+            <th>ROLL NUMBER</th>
+            <th>Percentage</th>
+          </tr>
+
+          <tr>
+            <td>1</td>
+            <td>Bhaskaruni Teja</td>
+            <td>24711A3305</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>2</td>
+            <td>Chaturvedula Dhan Seethal</td>
+            <td>24711A3309</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>3</td>
+            <td>Chimata Hruthik Mukunda</td>
+            <td>24711A3310</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>4</td>
+            <td>DEVARAYAPALLI VIKAS CHARAN</td>
+            <td>24711A3316</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>5</td>
+            <td>Gangapatnam Sakshith</td>
+            <td>24711A3319</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>6</td>
+            <td>Syed Hyder Ali</td>
+            <td>24711A3323</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>7</td>
+            <td>Kailash Santhosh</td>
+            <td>24711A3326</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>8</td>
+            <td>Mohammed Athiq Ahmed</td>
+            <td>24711A3333</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>9</td>
+            <td>M S V Karthikeya Kalicharan</td>
+            <td>24711A3335</td>
+            <td>--</td>
+          </tr>
+
+          
+          <tr>
+            <td>10</td>
+            <td>P Yaswanth</td>
+            <td>24711A3339</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+
+            <td>11</td>
+            <td>PENUBARTHI VENKATA NAGA SAI KUMARA VARDHAN</td>
+            <td>24711A3340</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>12</td>
+            <td>Podamekala Sri Sandeep</td>
+            <td>24711A3342</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>13</td>
+            <td>Puvvadi venkata navadeep</td>
+            <td>24711A3345</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>14</td>
+            <td>Shaik Naheed</td>
+            <td>24711A3347</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>15</td>
+            <td>Shaik Nissar Ahmad</td>
+            <td>24711A3349</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>16</td>
+            <td>Shaik Sajeed</td>
+            <td>24711A3351</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>17</td>
+            <td>Shaik Sameer</td>
+            <td>24711A3352</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>18</td>
+            <td>Soga Sumanth</td>
+            <td>24711A3356</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>19</td>
+            <td>Thubili Charan</td>
+            <td>24711A3360</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>20</td>
+            <td>Tirumalakonda Sushank Varshith</td>
+            <td>24711A3361</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>21</td>
+            <td>TODETI MOHITH</td>
+            <td>24711A3362</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>22</td>
+            <td>Vakati Hiran Sai Ganesh</td>
+            <td>24711A3363</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>23</td>
+            <td>ATHIRALA BALAJI</td>
+            <td>25715A3301</td>
+            <td>--</td>
+          </tr>
+
+          <tr>
+            <td>24</td>
+            <td>S.CHETAN REDDY</td>
+            <td>25715A3304</td>
+            <td>--</td>
+          </tr>
+        </table>
+      </div>
+     
+  </section>
+  
+
+
+
+<div class="container text-center my-4">
+  <button class="btn btn-primary shadow-lg" id="showCalcBtn">Attendance Report Calculator</button>
+</div>
+
+<!-- Attendance Calculator Section -->
+<div class="container-fluid" id="attendanceCalcSection" style="display:none;">
+  <div class="card p-4 mx-auto" style="max-width:500px; background-color:rgba(0,123,255,0.2); box-shadow:0 0 30px rgba(0,111,215,0.9); border-radius:15px;">
+    <h4 class="text-center mb-3 text-white">Attendance Report Calculator</h4>
+    <div class="mb-3">
+      <label for="rollInput" class="form-label text-white">Enter Last 2 Digits of Roll No:</label>
+      <input type="text" class="form-control" id="rollInput" maxlength="2" placeholder="e.g. 05">
+    </div>
+    <div class="mb-3">
+      <label for="currentPerc" class="form-label text-white">Current Attendance Percentage (%):</label>
+      <input type="number" class="form-control" id="currentPerc" min="0" max="100" placeholder="e.g. 70">
+    </div>
+    <div class="mb-3">
+      <label for="remainingDays" class="form-label text-white">Total Remaining Days of Semester:</label>
+      <input type="number" class="form-control" id="remainingDays" min="0" placeholder="e.g. 30">
+    </div>
+    <button class="btn btn-light w-100" id="calcBtn">Calculate</button>
+
+    <div class="mt-4 text-white" id="calcResult" style="white-space:pre-line;"></div>
+  </div>
+</div>
+<footer>
+  <div class="text-center p-3" style="background-color: rgba(17, 49, 176, 0.2); color: rgb(10, 36, 167);">
+    &copy; 2024 Student Attendance. All rights reserved.
+  </div>
+</footer> 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+crossorigin="anonymous"></script>
+<script>
+const rollToNameMap = {
+    '05': 'Bhaskaruni Teja',
+    '09': 'Chaturvedula Dhan Seethal',
+    '10': 'Chimata Hruthik Mukunda',
+    '16': 'DEVARAYAPALLI VIKAS CHARAN',
+    '19': 'Gangapatnam Sakshith',
+    '23': 'Syed Hyder Ali',
+    '26': 'Kailash Santhosh',
+    '33': 'Mohammed Athiq Ahmed',
+    '35': 'M S V Karthikeya Kalicharan',
+    '39': 'P Yaswanth',
+    '40': 'PENUBARTHI VENKATA NAGA SAI KUMARA VARDHAN',
+    '42': 'Podamekala Sri Sandeep',
+    '45': 'Puvvadi venkata navadeep',
+    '47': 'Shaik Naheed',
+    '49': 'Shaik Nissar Ahmad',
+    '51': 'Shaik Sajeed',
+    '52': 'Shaik Sameer',
+    '56': 'Soga Sumanth',
+    '60': 'Thupili Charan',
+    '61': 'Tirumalakonda Sushank Varshith',
+    '62': 'TODETI MOHITH',
+    '63': 'Vakati Hiran Sai Ganesh'
+};
+
+// Fetch and update percentages in real-time
+function updatePercentages() {
+    fetch('http://localhost/mini/get_percentages.php')
+        .then(response => response.json())
+        .then(data => {
+            // Create a map of roll numbers to percentages
+            const percentageMap = {};
+            data.forEach(student => {
+                percentageMap[student.roll] = student.percentage;
+            });
+
+            // Get all table rows (skip header)
+            const rows = document.querySelectorAll('table tr');
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                if (cells.length === 4) {
+                    const rollNumber = cells[2].textContent.trim();
+                    if (percentageMap[rollNumber] !== undefined) {
+                        cells[3].textContent = percentageMap[rollNumber] + '%';
+                    }
+                }
+            });
+        })
+        .catch(error => console.error('Error fetching percentages:', error));
+}
+
+// Update percentages on page load
+document.addEventListener('DOMContentLoaded', updatePercentages);
+
+// Update percentages every 5 seconds for real-time changes
+setInterval(updatePercentages, 5000);
+
+document.getElementById('showCalcBtn').addEventListener('click', ()=>{
+    const section = document.getElementById('attendanceCalcSection');
+    section.style.display = section.style.display === 'none' ? 'block' : 'none';
+    section.scrollIntoView({behavior:'smooth'});
+});
+
+document.getElementById('calcBtn').addEventListener('click', () => {
+    const roll = document.getElementById('rollInput').value.padStart(2, '0');
+    const name = rollToNameMap[roll] || 'Unknown Student';
+    let current = parseFloat(document.getElementById('currentPerc').value);
+    let remaining = parseInt(document.getElementById('remainingDays').value);
+
+    if (isNaN(current) || isNaN(remaining)) {
+        alert('Please enter valid numbers!');
+        return;
+    }
+
+    const perPresent = 2.5; 
+    const perAbsent = 3.0; 
+    const target = 75;
+
+    let foundMatch = false;
+    let minDaysToAttend = 0;
+    let maxLeavesPossible = 0;
+
+    for (let i = 0; i <= remaining; i++) {
+        let leaves = remaining - i;
+        
+        let projectedAttendance = current + (i * perPresent) - (leaves * perAbsent);
+
+        if (projectedAttendance >= target) {
+            minDaysToAttend = i;
+            maxLeavesPossible = leaves;
+            foundMatch = true;
+            break; 
+        }
+    }
+
+    let result = `Student Name: ${name}\n`;
+    result += `Current: ${current}% | Remaining: ${remaining} days\n\n`;
+
+    if (foundMatch) {
+        result += `current Status:  Dont Worry... It's Possible to reach 75% ✅\n`;
+        result += `Minimum Days to Attend: ${minDaysToAttend}\n`;
+        result += `Maximum Leaves Allowed to take : ${maxLeavesPossible}`;
+    } else {
+        let maxPossible = current + (remaining * perPresent);
+        result += `Status: Detention Possibility!!.. Be carefull ⚠️\n`;
+        result += `Even if you attend all days, you only reach ${maxPossible}%`;
+    }
+
+    document.getElementById('calcResult').innerText = result;
+    document.getElementById('calcResult').scrollIntoView({ behavior: 'smooth' });
+});
+</script> 
+</body>
+</html> command:workbench.trust.manage

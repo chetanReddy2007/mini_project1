@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Attendance</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+    body {
+      background-image: url("https://res.cloudinary.com/dxbwhjbe5/image/upload/v1759309331/80126_awzqvf.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    header {
+                  box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);             
+    }
+    header:hover{
+      box-shadow: 0 0 30px rgba(0, 111, 215, 0.907);
+    }
+    .table-responsive {
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); 
+      display:block;     
+    }
+    .table-responsive:hover{
+      box-shadow: 0 0 30px rgba(0, 111, 215, 0.907);
+    }
+    
+    
+    .navbar {
+      border-radius: 10px;
+    }
+    .head1 {
+      color: cornflowerblue;
+      font-size: 40px;
+      margin-right:auto;
+      margin-left:auto;
+      display: block;
+      font-family:fantasy;
+      text-shadow: 2px 2px 4px #000000;
+      display: flex;
+      letter-spacing: 2px;
+      
+    }
+    footer{
+      color: rgb(0, 0, 0);
+      font-size: 18px;
+      font-family:fantasy;
+       text-shadow: 2px 2px 4px #000000;
+
+    }
+    .brand-logo {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+    }
+    table {
+      
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);     
+    }
+    table:hover{
+      box-shadow: 0 0 30px rgba(0, 111, 215, 0.907);
+    }
+    
+    .table-wrap {
+      padding: 25px;
+    }
+    table.table {
+    
+      width: 100%;
+      border: 1px solid black;
+      border-collapse: collapse;
+    }
+    .table th {
+
+      border: 2px solid ;
+      background-color: transparent !important; 
+      text-align: center;
+      color: silver;
+      border-color: black;
+      vertical-align: middle;
+      border-radius: 10px;
+      
+    }
+    .table td {
+      border: 2px solid black;
+      background-color: transparent !important; 
+      text-align: center;
+      vertical-align: middle;
+      color: silver;
+
+    }
+   
+    #rollNumberLists {
+      display: flex; 
+      justify-content: center; 
+      gap: 30px;
+      padding: 30px;
+      backdrop-filter: blur(10px); 
+      margin-bottom: 20px;
+    }
+
+    .roll-list-box {
+      border: 1px solid black;
+      padding: 15px;
+      
+      font-weight: bold;
+      border-radius: 10px;
+      color: white; 
+      flex-basis: 45%; 
+      backdrop-filter: blur(20px);
+      box-shadow: 0 0 30px rgba(0, 111, 215, 0.907);
+
+    
+    }
+    .roll-list-box:hover{
+      box-shadow: 0 0 50px rgba(0, 111, 215, 0.907);
+    }
+    #attendanceReport {
+      flex-wrap: wrap; 
+      gap: 50px; 
+      padding: 50px 50px !important; 
+     
+    }
+    
+    .chart-container {
+        max-width: 45%; 
+        min-width: 300px;
+        margin-bottom: 30px;
+         box-shadow: 0 0 30px rgba(0, 111, 215, 0.907);
+    }
+    .chart-container:hover{
+      box-shadow: 0 0 100px rgba(0, 111, 215, 0.907);
+    }
+    
+    section {
+        padding: 30px 30px 50px 30px; 
+        backdrop-filter: blur(10px);
+    }
+
+
+    
+    #absent2 {
+      border: 1px solid black;
+      margin-left: 13px;
+      margin-right: 10px;
+      padding: 8px;
+      background-color: rgba(255,255,255,0.3);
+      font-weight: bold;
+    }
+    label:hover{
+      background-color: rgba(0, 111, 215, 0.907) !important;
+      color: white !important;
+      box-shadow: 0 0 10px rgba(0, 111, 215, 0.907);
+    }
+    button:hover{
+      background-color: rgba(0, 111, 215, 0.907) !important;
+      box-shadow: 0 0 10px rgba(0, 111, 215, 0.907);
+    }
+    canvas:hover{
+      box-shadow: 0 0 30px rgba(0, 111, 215, 0.907);
+    }
+  </style>
+</head>
+<body>
+  <header >
+    <nav class="navbar ">
+      <div class="container-fluid">
+      <img src="https://universitykart.b-cdn.net/Content/upload/admin/kb4boiol.p21.png" alt="Logo" class="brand-logo d-inline-block align-text-top" style="border-radius: 20px;filter: sepia(100%) saturate(300%) hue-rotate(180deg) brightness(80%) contrast(120%);">
+      <h3 class="head1">Student Attendance</h3>
+      </div>
+    </nav>
+  </header>
+
+  <section>
+    
+      <div class="table-responsive" style="padding: 50px;">
+        <table class="table table-striped">
+          <tr>
+            <th>S.NO</th>
+            <th>NAME</th>
+            <th>ROLL NUMBER</th>
+            <th>Attendance</th>
+          </tr>
+
+          <tr>
+            <td>1</td>
+            <td>Bhaskaruni Teja</td>
+            <td>24711A3305</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck1" autocomplete="off" onchange="toggleAttendance('24711A3305', this)">
+              <label class="btn btn-outline-primary" for="btncheck1" id="label1">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>2</td>
+            <td>Chaturvedula Dhan Seethal</td>
+            <td>24711A3309</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck2" autocomplete="off" onchange="toggleAttendance('24711A3309', this)">
+              <label class="btn btn-outline-primary" for="btncheck2" id="label2">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>3</td>
+            <td>Chimata Hruthik Mukunda</td>
+            <td>24711A3310</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck3" autocomplete="off" onchange="toggleAttendance('24711A3310', this)">
+              <label class="btn btn-outline-primary" for="btncheck3" id="label3">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>4</td>
+            <td>DEVARAYAPALLI VIKAS CHARAN</td>
+            <td>24711A3316</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck4" autocomplete="off" onchange="toggleAttendance('24711A3316', this)">
+              <label class="btn btn-outline-primary" for="btncheck4" id="label4">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>5</td>
+            <td>Gangapatnam Sakshith</td>
+            <td>24711A3319</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck5" autocomplete="off" onchange="toggleAttendance('24711A3319', this)">
+              <label class="btn btn-outline-primary" for="btncheck5" id="label5">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>6</td>
+            <td>Syed Hyder Ali</td>
+            <td>24711A3323</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck6" autocomplete="off" onchange="toggleAttendance('24711A3323', this)">
+              <label class="btn btn-outline-primary" for="btncheck6" id="label6">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>7</td>
+            <td>Kailash Santhosh</td>
+            <td>24711A3326</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck7" autocomplete="off" onchange="toggleAttendance('24711A3326', this)">
+              <label class="btn btn-outline-primary" for="btncheck7" id="label7">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>8</td>
+            <td>Mohammed Athiq Ahmed</td>
+            <td>24711A3333</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck8" autocomplete="off" onchange="toggleAttendance('24711A3333', this)">
+              <label class="btn btn-outline-primary" for="btncheck8" id="label8">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>9</td>
+            <td>M S V Karthikeya Kalicharan</td>
+            <td>24711A3335</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck9" autocomplete="off" onchange="toggleAttendance('24711A3335', this)">
+              <label class="btn btn-outline-primary" for="btncheck9" id="label9">Present</label>
+            </td>
+          </tr>
+
+          
+          <tr>
+            <td>10</td>
+            <td>P Yaswanth</td>
+            <td>24711A3339</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck10" autocomplete="off" onchange="toggleAttendance('24711A3339', this)">
+              <label class="btn btn-outline-primary" for="btncheck10" id="label10">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+
+            <td>11</td>
+            <td>PENUBARTHI VENKATA NAGA SAI KUMARA VARDHAN</td>
+            <td>24711A3340</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck11" autocomplete="off" onchange="toggleAttendance('24711A3340', this)">
+              <label class="btn btn-outline-primary" for="btncheck11" id="label11">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>12</td>
+            <td>Podamekala Sri Sandeep</td>
+            <td>24711A3342</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck12" autocomplete="off" onchange="toggleAttendance('24711A3342', this)">
+              <label class="btn btn-outline-primary" for="btncheck12" id="label12">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>13</td>
+            <td>Puvvadi venkata navadeep</td>
+            <td>24711A3345</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck13" autocomplete="off" onchange="toggleAttendance('24711A3345', this)">
+              <label class="btn btn-outline-primary" for="btncheck13" id="label13">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>14</td>
+            <td>Shaik Naheed</td>
+            <td>24711A3347</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck14" autocomplete="off" onchange="toggleAttendance('24711A3347', this)">
+              <label class="btn btn-outline-primary" for="btncheck14" id="label14">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>15</td>
+            <td>Shaik Nissar Ahmad</td>
+            <td>24711A3349</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck15" autocomplete="off" onchange="toggleAttendance('24711A3349', this)">
+              <label class="btn btn-outline-primary" for="btncheck15" id="label15">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>16</td>
+            <td>Shaik Sajeed</td>
+            <td>24711A3351</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck16" autocomplete="off" onchange="toggleAttendance('24711A3351', this)">
+              <label class="btn btn-outline-primary" for="btncheck16" id="label16">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>17</td>
+            <td>Shaik Sameer</td>
+            <td>24711A3352</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck17" autocomplete="off" onchange="toggleAttendance('24711A3352', this)">
+              <label class="btn btn-outline-primary" for="btncheck17" id="label17">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>18</td>
+            <td>Soga Sumanth</td>
+            <td>24711A3356</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck18" autocomplete="off" onchange="toggleAttendance('24711A3356', this)">
+              <label class="btn btn-outline-primary" for="btncheck18" id="label18">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>19</td>
+            <td>Thupili Charan</td>
+            <td>24711A3360</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck19" autocomplete="off" onchange="toggleAttendance('24711A3360', this)">
+              <label class="btn btn-outline-primary" for="btncheck19" id="label19">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>20</td>
+            <td>Tirumalakonda Sushank Varshith</td>
+            <td>24711A3361</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck20" autocomplete="off" onchange="toggleAttendance('24711A3361', this)">
+              <label class="btn btn-outline-primary" for="btncheck20" id="label20">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>21</td>
+            <td>TODETI MOHITH</td>
+            <td>24711A3362</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck21" autocomplete="off" onchange="toggleAttendance('24711A3362', this)">
+              <label class="btn btn-outline-primary" for="btncheck21" id="label21">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>22</td>
+            <td>Vakati Hiran Sai Ganesh</td>
+            <td>24711A3363</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck22" autocomplete="off" onchange="toggleAttendance('24711A3363', this)">
+              <label class="btn btn-outline-primary" for="btncheck22" id="label22">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>23</td>
+            <td>ATHIRALA BALAJI</td>
+            <td>25715A3301</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck23" autocomplete="off" onchange="toggleAttendance('25715A3301', this)">
+              <label class="btn btn-outline-primary" for="btncheck23" id="label23">Present</label>
+            </td>
+          </tr>
+
+          <tr>
+            <td>24</td>
+            <td>S.CHETAN REDDY</td>
+            <td>25715A3304</td>
+            <td>
+              <input type="checkbox" class="btn-check" id="btncheck24" autocomplete="off" onchange="toggleAttendance('25715A3304', this)">
+              <label class="btn btn-outline-primary" for="btncheck24" id="label24">Present</label>
+            </td>
+          </tr>
+        </table>
+                   <button type="button" class="btn btn-primary d-block mx-auto" onclick="showAttendanceReport();submitAttendance()"> submit</button>
+
+      </div>
+     
+  </section>
+  
+
+
+<div class="container-fluid" id="rollNumberLists" style="display: none;" >
+  <div class="roll-list-box">
+    <h5><strong>Absent Roll Numbers:</strong></h5>
+    <p id="absentRolls"></p>
+  </div>
+  <div class="roll-list-box">
+    <h5><strong>Present Roll Numbers:</strong></h5>
+    <p id="presentRolls"></p>
+  </div>
+</div>
+<div class="container col-12 col-lg-6"  id="attendanceReport" style="display: none;">
+  
+    <div class="chart-container" >
+       <h4 class="text-white text-center mb-4">Attendance Percentage (Pie Chart)</h4>
+       <canvas id="pieChart"></canvas>
+    </div>
+
+    <div class="chart-container "  >
+      <h4 class="text-white text-center mb-4">Present/Absent Counts (Bar Chart)</h4>
+      <canvas id="countsChart"></canvas>
+    </div>
+    
+</div>
+<footer>
+  <div class="text-center p-3" style="background-color: rgba(17, 49, 176, 0.2); color: rgb(10, 36, 167);">
+    &copy; 2024 Student Attendance. All rights reserved.
+  </div>
+</footer> 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+crossorigin="anonymous"></script>
+<script>
+let totalStudents = 24;
+let presentCount = totalStudents;
+let absentCount = 0;
+
+let pieChart = null;
+let countsChart = null;
+
+let presentRollNumbers = [
+    '24711A3305', '24711A3309', '24711A3310', '24711A3316', '24711A3319', 
+    '24711A3323', '24711A3326', '24711A3333', '24711A3335', '24711A3339', '24711A3340',
+    '24711A3342', '24711A3345', '24711A3347', '24711A3349', '24711A3351', 
+    '24711A3352', '24711A3356', '24711A3360', '24711A3361', '24711A3362', 
+    '24711A3363', '25715A3301', '25715A3304'
+];
+let absentRollNumbers = [];
+let allRollNumbers = [
+    '24711A3305', '24711A3309', '24711A3310', '24711A3316', '24711A3319', 
+    '24711A3323', '24711A3326', '24711A3333', '24711A3335', '24711A3339', '24711A3340',
+    '24711A3342', '24711A3345', '24711A3347', '24711A3349', '24711A3351', 
+    '24711A3352', '24711A3356', '24711A3360', '24711A3361', '24711A3362', 
+    '24711A3363', '25715A3301', '25715A3304'
+];
+
+let attendance = {};
+
+// Initialize all students as present (1) by default
+function initializeAttendance() {
+  for (let roll of allRollNumbers) {
+    attendance[roll] = 1;  // Default: all present
+  }
+  console.log("Attendance initialized with all students as present");
+  console.log("Attendance object:", attendance);
+}
+
+// Run initialization when page loads
+document.addEventListener('DOMContentLoaded', initializeAttendance);
+
+  // Mark student present
+  function markPresent(roll) 
+  {
+    attendance[roll] = 1;  // Present = 1
+    console.log("Roll " + roll + " marked Present");
+    
+    // Update the roll number display lists
+    if (!presentRollNumbers.includes(roll)) {
+      presentRollNumbers.push(roll);
+    }
+    absentRollNumbers = absentRollNumbers.filter(r => r !== roll);
+    updateRollNumberLists();
+    
+    // Update counts
+    if (absentRollNumbers.includes(roll) === false && presentRollNumbers.includes(roll)) {
+      // Only increment if this is a new present (was previously absent or not recorded)
+    }
+  }
+
+  // Mark student absent
+  function markAbsent(roll) {
+    attendance[roll] = 0;  // Absent = 0
+    console.log("Roll " + roll + " marked Absent");
+    
+    // Update the roll number display lists
+    if (!absentRollNumbers.includes(roll)) {
+      absentRollNumbers.push(roll);
+    }
+    presentRollNumbers = presentRollNumbers.filter(r => r !== roll);
+    updateRollNumberLists();
+  }
+
+  // Toggle attendance on checkbox change
+  function toggleAttendance(roll, checkbox) {
+    // Find the SNO (serial number) for this roll
+    let sno = null;
+    const table = document.querySelector('.table');
+    for (let i = 1; i < table.rows.length; i++) {
+      if (table.rows[i].cells[2] && table.rows[i].cells[2].innerText === roll) {
+        sno = i;
+        break;
+      }
+    }
+    
+    if (checkbox.checked) {
+      // Checked = Absent
+      markAbsent(roll);
+      // Update label
+      if (sno) {
+        let label = document.getElementById("label" + sno);
+        if (label && label.innerText === "Present") {
+          label.innerText = "Absent";
+          absentCount++;
+          presentCount--;
+        } else if (label && label.innerText !== "Absent") {
+          label.innerText = "Absent";
+          absentCount++;
+        }
+      }
+    } else {
+      // Unchecked = Present
+      markPresent(roll);
+      // Update label
+      if (sno) {
+        let label = document.getElementById("label" + sno);
+        if (label && label.innerText === "Absent") {
+          label.innerText = "Present";
+          presentCount++;
+          absentCount--;
+        } else if (label && label.innerText !== "Present") {
+          label.innerText = "Present";
+          presentCount++;
+        }
+      }
+    }
+  } 
+
+  // Send attendance to PHP via POST (form-encoded, not JSON)
+  function submitAttendance() {
+    // Get current date in dd/mm/yy format
+    const today = new Date();
+    const currentDate = String(today.getDate()).padStart(2, '0') + '/' + 
+                        String(today.getMonth() + 1).padStart(2, '0') + '/' + 
+                        String(today.getFullYear()).slice(-2);
+    
+    // Check if attendance for today already exists
+    fetch("http://localhost/mini/check_attendance.php?date=" + encodeURIComponent(currentDate))
+    .then(res => res.text())
+    .then(data => {
+      if (data.trim() === "exists") {
+        alert('Attendance already submitted for today (' + currentDate + '). Please try again tomorrow.');
+        return;
+      }
+      
+      // Proceed with submission
+      submitAttendanceData(currentDate);
+    })
+    .catch(err => console.error("Error checking date:", err));
+  }
+
+  function submitAttendanceData(currentDate) {
+    // Add all students who weren't clicked (default to present = 1)
+    for (let roll of allRollNumbers) {
+      if (!(roll in attendance)) {
+        attendance[roll] = 1;
+      }
+    }
+    
+    // Convert attendance object into URL-encoded string
+    let formBody = [];
+    for (let roll in attendance) {
+      formBody.push(encodeURIComponent(roll) + "=" + encodeURIComponent(attendance[roll]));
+    }
+    formBody = formBody.join("&");
+
+    console.log("Submitting attendance:", formBody);
+
+    fetch("http://localhost/mini/save_attendance.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: formBody
+    })
+    .then(res => res.text())
+    .then(data => {
+      console.log("Server response:", data);
+      if (data.trim() === "success") {
+        alert('Attendance submitted successfully for date: ' + currentDate);
+      } else {
+        alert('Error submitting attendance. Please try again.');
+      }
+    })
+    .catch(err => console.error("Error:", err));
+  }
+
+
+
+const presentColor = 'rgba(66, 133, 244, 0.7)';
+const absentColor = 'rgba(219, 68, 55, 0.7)';
+const presentBorder = 'rgba(66, 133, 244, 1)';
+const absentBorder = 'rgba(219, 68, 55, 1)';
+
+function getRollNoBySNO(sno) {
+   
+    const table = document.querySelector('.table');
+    const row = table.rows[sno];
+    if (row && row.cells[2]) {
+        return row.cells[2].innerText;
+    }
+    return null;
+}
+
+function pa(sno) {
+  let a = document.getElementById("label" + sno);
+  let rollNo = getRollNoBySNO(sno);
+  
+  if (rollNo) {
+    if (a.innerText === "Present") {
+      a.innerText = "Absent";
+      presentCount--;
+      absentCount++;
+      
+      presentRollNumbers = presentRollNumbers.filter(r => r !== rollNo);
+      absentRollNumbers.push(rollNo);
+
+    } else {
+      a.innerText = "Present";
+      presentCount++;
+      absentCount--;
+
+      absentRollNumbers = absentRollNumbers.filter(r => r !== rollNo);
+      presentRollNumbers.push(rollNo);
+    }
+  }
+}
+
+
+
+function updateRollNumberLists() {
+    const absentListElement = document.getElementById('absentRolls');
+    const presentListElement = document.getElementById('presentRolls');
+
+    absentListElement.innerText = absentRollNumbers.length > 0 ? absentRollNumbers.join(', ') : 'None';
+    presentListElement.innerText = presentRollNumbers.length > 0 ? presentRollNumbers.join(', ') : 'None';
+}
+
+
+function updateAttendanceCharts() {
+  let presentPercent = ((presentCount / totalStudents) * 100).toFixed(1);
+  let absentPercent = ((absentCount / totalStudents) * 100).toFixed(1);
+
+  const pieCtx = document.getElementById('pieChart').getContext('2d');
+
+  if (pieChart) {
+    pieChart.data.labels = [`Present (${presentCount})`, `Absent (${absentCount})`];
+    pieChart.data.datasets[0].data = [presentPercent, absentPercent];
+    pieChart.update();
+  } else {
+    pieChart = new Chart(pieCtx, {
+      type: 'pie',
+      data: {
+        labels: [`Present (${presentCount})`, `Absent (${absentCount})`],
+        datasets: [{
+          data: [presentPercent, absentPercent],
+          backgroundColor: [presentColor, absentColor],
+          borderColor: [presentBorder, absentBorder],
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom', labels: { color: 'white' } },
+          tooltip: {
+            callbacks: {
+              label: (context) => context.label + ': ' + context.parsed + "%"
+            }
+          }
+        },
+        animation: { duration: 1500 }
+      }
+    });
+  }
+
+  const countsCtx = document.getElementById('countsChart').getContext('2d');
+  if (countsChart) {
+    countsChart.data.datasets[0].data = [presentCount, absentCount];
+    countsChart.update();
+  } else {
+    countsChart = new Chart(countsCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Present', 'Absent'],
+        datasets: [{
+          label: 'Number of Students',
+          data: [presentCount, absentCount],
+          backgroundColor: [presentColor, absentColor],
+          borderColor: [presentBorder, absentBorder],
+          borderWidth: 2,
+          borderRadius: 10
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: totalStudents,
+            ticks: { stepSize: 1, color: 'white' }
+          },
+          x: { ticks: { color: 'white' } }
+        },
+        animation: { duration: 1500 }
+      }
+    });
+  }
+}
+
+function showAttendanceReport() {
+  document.getElementById('rollNumberLists').style.display = 'flex';
+  updateRollNumberLists();
+  
+  document.getElementById('attendanceReport').style.display = 'flex';
+  updateAttendanceCharts();
+
+  document.getElementById('rollNumberLists').scrollIntoView({ behavior: 'smooth' });
+}
+
+</script> 
+</body>
+</html> command:workbench.trust.manage
